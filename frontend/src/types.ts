@@ -1,0 +1,10 @@
+﻿export type Role = 'admin' | 'security_officer' | 'auditor' | 'viewer'
+export type User = { id: string; full_name: string; email: string; role: Role; is_active: boolean; created_at?: string }
+export type KeyStatus = 'active' | 'revoked' | 'expired' | 'rotated'
+export type KeyAlgorithm = 'AES' | 'RSA' | 'ECC' | 'HMAC' | 'API_KEY' | 'IOT_DEVICE_KEY' | 'CLOUD_KMS_REFERENCE'
+export type ManagedKey = { id: string; name: string; algorithm: KeyAlgorithm; key_size: number; status: KeyStatus; public_material: string | null; metadata: Record<string, unknown>; expires_at: string | null; created_at: string; updated_at: string; owner_id: string }
+export type Audit = { id: string; action: string; resource_type: string; resource_id: string | null; ip_address: string | null; details: string | null; created_at: string; user_id: string | null }
+export type InsightSeverity = 'high' | 'medium' | 'low' | 'info'
+export type SecurityInsight = { id: string; severity: InsightSeverity; title: string; summary: string; recommendation: string; affected_count: number; key_ids: string[]; key_names: string[] }
+export type Dashboard = { total_keys: number; active_keys: number; revoked_keys: number; expired_keys: number; expiring_soon: number; algorithm_distribution: Record<string, number>; recent_activities: Audit[]; security_insights: SecurityInsight[] }
+export type ProtectedFile = { id: string; original_filename: string; content_type: string | null; plaintext_size: number; encrypted_size: number; key_id: string; uploaded_by_id: string; created_at: string; last_decrypted_at: string | null; key_destroyed_at: string | null; lifecycle_state: string; threat_reason: string | null }

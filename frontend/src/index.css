@@ -1,0 +1,18 @@
+﻿@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root { color-scheme: light; }
+  body { @apply bg-apple-canvas text-apple-ink antialiased; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  button, input, select, textarea { font: inherit; }
+  h1, h2, h3 { text-wrap: balance; }
+  ::selection { background: #d7e7e7; color: #20292b; }
+}
+@layer components {
+  .card { @apply rounded-2xl border border-apple-line bg-white p-6 shadow-apple; }
+  .btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-xl bg-apple-blue px-4 py-2.5 text-sm font-semibold text-white transition hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-secondary { @apply inline-flex items-center justify-center gap-2 rounded-xl border border-apple-line bg-white px-4 py-2.5 text-sm font-semibold text-apple-ink transition hover:bg-apple-canvas; }
+  .field { @apply w-full rounded-xl border border-apple-line bg-white px-3.5 py-2.5 text-sm outline-none transition focus:border-apple-blue focus:ring-4 focus:ring-teal-100; }
+  .label { @apply mb-1.5 block text-sm font-medium text-apple-ink; }
+}

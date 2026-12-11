@@ -1,0 +1,17 @@
+﻿import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useAuth } from '../store/auth'
+import { usersApi } from '../services/quantumkey'
+import { Empty, Loading } from '../components/ui'
+import type { Role } from '../types'
+
+export function UsersPage() {
+  const client = useQueryClient()
+  const { user: currentUser } = useAuth()
+  const { data, isLoading, isError } = useQuery({ queryKey: ['users'], queryFn: async () => (await usersApi.list()).data })
+  const mutation = useMutation({ mutationFn: ({ id, changes }: { id: string; changes: { role?: Role; is_active?: boolean } }) => usersApi.update(id, changes), onSuccess: () => { void client.invalidateQueries({ queryKey: ['users'] }) } })
+  return <><header className="mb-8"><p className="text-sm font-medium text-apple-blue">Access governance</p><h1 className="mt-1 text-3xl font-bold tracking-tight">User management</h1><p className="mt-2 text-apple-muted">Manage team access according to the principle of least privilege.</p></header>
+    {isError && <p role="alert" className="mb-4 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">Unable to load users. Check your administrator access and try again.</p>}
+    {mutation.isError && <p role="alert" className="mb-4 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">{mutation.error instanceof Error ? mutation.error.message : 'The update could not be saved.'}</p>}
+    {isLoading ? <Loading/> : !data?.length ? <Empty title="No users yet" message="Users will appear here after registration."/> : <div className="card overflow-x-auto p-0"><table className="w-full min-w-[760px] text-left text-sm"><thead className="bg-apple-canvas text-xs uppercase text-apple-muted"><tr><th className="px-5 py-3">User</th><th className="px-5 py-3">Role</th><th className="px-5 py-3">Status</th><th className="px-5 py-3">Joined</th><th className="px-5 py-3">Account access</th></tr></thead><tbody className="divide-y divide-apple-line">{data.map(account => <tr key={account.id}><td className="px-5 py-4"><p className="font-semibold">{account.full_name}</p><p className="text-apple-muted">{account.email}</p></td><td className="px-5 py-4"><select aria-label={`Role for ${account.email}`} disabled={mutation.isPending} className="rounded-lg border border-apple-line bg-white px-2 py-1.5 capitalize disabled:opacity-50" value={account.role} onChange={e => mutation.mutate({ id: account.id, changes: { role: e.target.value as Role } })}>{(['admin', 'security_officer', 'auditor', 'viewer'] as Role[]).map(role => <option key={role} value={role}>{role.replace('_', ' ')}</option>)}</select></td><td className="px-5 py-4"><span className={account.is_active ? 'text-emerald-700' : 'text-red-700'}>{account.is_active ? 'Active' : 'Inactive'}</span></td><td className="px-5 py-4 text-apple-muted">{account.created_at ? new Date(account.created_at).toLocaleDateString() : '—'}</td><td className="px-5 py-4"><button disabled={mutation.isPending || account.id === currentUser?.id} title={account.id === currentUser?.id ? 'You cannot deactivate your own account' : undefined} onClick={() => mutation.mutate({ id: account.id, changes: { is_active: !account.is_active } })} className="btn-secondary px-3 py-1.5 disabled:cursor-not-allowed disabled:opacity-50">{account.is_active ? 'Deactivate' : 'Reactivate'}</button></td></tr>)}</tbody></table></div>}
+  </>
+}

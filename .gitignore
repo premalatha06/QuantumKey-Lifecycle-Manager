@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.env
+
+# Node
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+
+# Editors and OS
+.vscode/
+.DS_Store
+
+# Test and generated data
+.pytest_cache/
+.coverage
+htmlcov/
+*.log
+backend/data/protected_files/*.qkenc
+postgres_data/
