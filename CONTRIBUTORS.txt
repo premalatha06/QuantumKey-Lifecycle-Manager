@@ -1,0 +1,20 @@
+QuantumKey Lifecycle Manager - Contributors
+
+QuantumKey Lifecycle Manager is developed and maintained by three equal contributors.
+
+Premalatha
+GitHub username: @premalatha06
+Profile: https://github.com/premalatha06
+Contribution: Project planning, implementation, testing, and documentation.
+
+Aaradhana
+GitHub username: @Aaradhana28
+Profile: https://github.com/Aaradhana28
+Contribution: Project planning, implementation, testing, and documentation.
+
+Mohana Priya JK
+GitHub username: @MOHANAPRIYA43567
+Profile: https://github.com/MOHANAPRIYA43567
+Contribution: Project planning, implementation, testing, and documentation.
+
+All three contributors have equal status in the project.
