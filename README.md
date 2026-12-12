@@ -45,6 +45,14 @@ Open `http://localhost:5173`. The first registered user is granted the Admin rol
 
 Swagger documentation is available at `http://127.0.0.1:8000/docs`.
 
+## Contributors
+
+This project is developed and maintained by three equal contributors:
+
+- **Premalatha** ([`@premalatha06`](https://github.com/premalatha06)) — Equal contributor; collaborated on project planning, implementation, testing, and documentation.
+- **Aaradhana** ([`@Aaradhana28`](https://github.com/Aaradhana28)) — Equal contributor; collaborated on project planning, implementation, testing, and documentation.
+- **Mohana Priya JK** ([`@MOHANAPRIYA43567`](https://github.com/MOHANAPRIYA43567)) — Equal contributor; collaborated on project planning, implementation, testing, and documentation.
+
 ## Security notes
 
 Private material is encrypted with Fernet before persistence and is never included in key API responses. Passwords use bcrypt. JWTs are session tracked and invalidated at logout. For production, set unique secrets through a managed secret store, enable HTTPS, use database migrations, and replace startup schema creation with Alembic migrations.
